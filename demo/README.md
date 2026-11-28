@@ -27,6 +27,7 @@ docker compose up -d odoo          # http://127.0.0.1:8070
 
 - `demo`: buggy addon only. Log in as `admin`/`admin` or `demo`/`demo`.
 - `demo_fixed`: buggy addon + reference fixes.
+- `demo_doctor` (optional): buggy addon + the fixes drafted by the tool, see [`doctor_fixes/`](doctor_fixes/).
 
 On Git Bash for Windows, prefix the `docker compose run` commands with
 `MSYS_NO_PATHCONV=1`.
