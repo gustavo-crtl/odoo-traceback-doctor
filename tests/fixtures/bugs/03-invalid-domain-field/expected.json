@@ -1,0 +1,18 @@
+{
+  "module": "library_loans",
+  "odoo_version": "18.0",
+  "input": "traceback.txt",
+  "error_type": "ValueError",
+  "category": "invalid_domain_field",
+  "file": "library_loans/models/library_book.py",
+  "line": 23,
+  "model": "library.book",
+  "method": "action_view_overdue_loans",
+  "cause": "The search domain uses 'book' but library.loan names the field 'book_id'.",
+  "fix": {
+    "kind": "method_override",
+    "model": "library.book",
+    "method": "action_view_overdue_loans",
+    "calls_super": false
+  }
+}

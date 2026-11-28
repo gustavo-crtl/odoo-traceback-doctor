@@ -1,0 +1,19 @@
+{
+  "module": "library_loans",
+  "odoo_version": "18.0",
+  "input": "traceback.txt",
+  "error_type": "ValueError",
+  "category": "compute_not_assigned",
+  "file": "library_loans/models/library_book.py",
+  "line": 16,
+  "model": "library.book",
+  "method": "_compute_is_available",
+  "located_from": "message",
+  "cause": "_compute_is_available only assigns is_available when the book has an open loan.",
+  "fix": {
+    "kind": "method_override",
+    "model": "library.book",
+    "method": "_compute_is_available",
+    "calls_super": false
+  }
+}

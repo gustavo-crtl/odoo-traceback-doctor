@@ -1,0 +1,18 @@
+{
+  "module": "library_loans",
+  "odoo_version": "18.0",
+  "input": "log.txt",
+  "error_type": "ZeroDivisionError",
+  "category": "zero_division",
+  "file": "library_loans/models/report_book_stats.py",
+  "line": 17,
+  "model": "report.library_loans.report_book_stats",
+  "method": "_get_report_values",
+  "cause": "average_days divides by the number of returned loans, which is zero for books never returned.",
+  "fix": {
+    "kind": "method_override",
+    "model": "report.library_loans.report_book_stats",
+    "method": "_get_report_values",
+    "calls_super": false
+  }
+}

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+.env
+# Odoo core source copied from the container for indexing (large, not ours).
+.odoo-src/
+# Raw server logs captured by scripts/trigger_bugs.py.
+demo/captured/

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fictitious demo data: people, books and loans are invented. -->
+<odoo>
+    <record id="member_ana" model="res.partner">
+        <field name="name">Ana Example</field>
+    </record>
+    <record id="member_bruno" model="res.partner">
+        <field name="name">Bruno Sample</field>
+    </record>
+
+    <record id="book_orchard" model="library.book">
+        <field name="name">The Silent Orchard</field>
+        <field name="author">M. Vale</field>
+        <field name="isbn">978-0-00-000001-1</field>
+    </record>
+    <record id="book_inner_sea" model="library.book">
+        <field name="name">Maps of the Inner Sea</field>
+        <field name="author">R. Costa</field>
+        <field name="isbn">978-0-00-000002-8</field>
+    </record>
+    <record id="book_lighthouses" model="library.book">
+        <field name="name">A Short History of Lighthouses</field>
+        <field name="author">L. Moreau</field>
+        <field name="isbn">978-0-00-000003-5</field>
+    </record>
+
+    <!-- Open and overdue. -->
+    <record id="loan_orchard_ana" model="library.loan">
+        <field name="reference">LOAN/0001</field>
+        <field name="book_id" ref="book_orchard"/>
+        <field name="partner_id" ref="member_ana"/>
+        <field name="state">open</field>
+        <field name="date_start" eval="(DateTime.today() - relativedelta(days=24)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() - relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+    </record>
+    <!-- Returned. -->
+    <record id="loan_orchard_bruno" model="library.loan">
+        <field name="reference">LOAN/0002</field>
+        <field name="book_id" ref="book_orchard"/>
+        <field name="partner_id" ref="member_bruno"/>
+        <field name="state">returned</field>
+        <field name="date_start" eval="(DateTime.today() - relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() - relativedelta(days=46)).strftime('%Y-%m-%d')"/>
+        <field name="date_returned" eval="(DateTime.today() - relativedelta(days=48)).strftime('%Y-%m-%d')"/>
+    </record>
+    <!-- Open and overdue. -->
+    <record id="loan_inner_sea_bruno" model="library.loan">
+        <field name="reference">LOAN/0003</field>
+        <field name="book_id" ref="book_inner_sea"/>
+        <field name="partner_id" ref="member_bruno"/>
+        <field name="state">open</field>
+        <field name="date_start" eval="(DateTime.today() - relativedelta(days=17)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() - relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+    </record>
+    <!-- Draft, waiting for confirmation. -->
+    <record id="loan_inner_sea_ana" model="library.loan">
+        <field name="book_id" ref="book_inner_sea"/>
+        <field name="partner_id" ref="member_ana"/>
+        <field name="state">draft</field>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=14)).strftime('%Y-%m-%d')"/>
+    </record>
+    <!-- book_lighthouses has no loans on purpose. -->
+</odoo>

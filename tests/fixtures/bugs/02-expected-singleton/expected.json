@@ -1,0 +1,18 @@
+{
+  "module": "library_loans",
+  "odoo_version": "18.0",
+  "input": "traceback.txt",
+  "error_type": "ValueError",
+  "category": "expected_singleton",
+  "file": "library_loans/models/library_loan.py",
+  "line": 31,
+  "model": "library.loan",
+  "method": "action_return",
+  "cause": "action_return reads self.date_due but is called on several loans (list server action).",
+  "fix": {
+    "kind": "method_override",
+    "model": "library.loan",
+    "method": "action_return",
+    "calls_super": false
+  }
+}

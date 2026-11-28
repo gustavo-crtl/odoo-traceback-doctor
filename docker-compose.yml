@@ -1,0 +1,32 @@
+# Demo environment: Odoo 18 + PostgreSQL with a fictitious buggy addon.
+# Port 8070 so it can run next to other local Odoo instances.
+# Usage: see demo/README.md.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  odoo:
+    image: odoo:18.0
+    depends_on:
+      - db
+    ports:
+      - "8070:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ./demo/odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./demo/addons:/mnt/extra-addons:ro
+      - ./demo/expected_fixes:/mnt/expected-fixes:ro
+
+volumes:
+  db-data:
+  odoo-data:

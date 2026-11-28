@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_book_stats" model="ir.actions.report">
+        <field name="name">Loan Statistics</field>
+        <field name="model">library.book</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">library_loans.report_book_stats</field>
+        <field name="report_file">library_loans.report_book_stats</field>
+        <field name="binding_model_id" ref="model_library_book"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_book_stats">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="book">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 t-field="book.name"/>
+                        <p>Loans: <span t-out="stats[book.id]['loan_count']"/></p>
+                        <p>Average loan (days): <span t-out="'%.1f' % stats[book.id]['average_days']"/></p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

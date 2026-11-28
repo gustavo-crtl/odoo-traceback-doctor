@@ -1,0 +1,18 @@
+{
+  "module": "library_loans",
+  "odoo_version": "18.0",
+  "input": "traceback.txt",
+  "error_type": "odoo.exceptions.AccessError",
+  "category": "access_error",
+  "file": "library_loans/models/library_loan.py",
+  "line": 40,
+  "model": "library.loan",
+  "method": "action_charge_late_fee",
+  "cause": "Librarians (group_library_user) can read library.fine but not create it.",
+  "fix": {
+    "kind": "access_rights",
+    "model": "library.fine",
+    "group": "library_loans.group_library_user",
+    "perm_create": true
+  }
+}

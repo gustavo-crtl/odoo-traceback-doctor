@@ -1,0 +1,18 @@
+{
+  "module": "library_loans",
+  "odoo_version": "18.0",
+  "input": "traceback.txt",
+  "error_type": "AttributeError",
+  "category": "missing_field",
+  "file": "library_loans/models/library_loan.py",
+  "line": 26,
+  "model": "library.loan",
+  "method": "action_confirm",
+  "cause": "library.book has no field 'isbn13'; the existing field is 'isbn'.",
+  "fix": {
+    "kind": "method_override",
+    "model": "library.loan",
+    "method": "action_confirm",
+    "calls_super": false
+  }
+}
