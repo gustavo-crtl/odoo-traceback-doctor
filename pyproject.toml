@@ -17,6 +17,10 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 
+[project.scripts]
+odoo-doctor = "odoo_traceback_doctor.cli:main"
+odoo-doctor-mcp = "odoo_traceback_doctor.server:main"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/odoo_traceback_doctor"]
 

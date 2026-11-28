@@ -101,6 +101,7 @@ def _method_source(index: AddonsIndex, module, rel_path: str, method: MethodDef,
     numbered = index.read_lines(module, rel_path, method.start_line or method.line, method.end_line)
     base_indent = min((len(t) - len(t.lstrip()) for _, t in numbered if t.strip()), default=0)
     marker = f"# FIX ({classification.category}): {classification.title}"
+    error_line = _offending_line(numbered, classification, method) or error_line
     in_body = method.line < error_line <= method.end_line
     out = [] if in_body else [INDENT + marker]
     for number, text in numbered:
@@ -109,6 +110,19 @@ def _method_source(index: AddonsIndex, module, rel_path: str, method: MethodDef,
             out.append(" " * (len(line) - len(line.lstrip())) + marker)
         out.append(line.rstrip())
     return "\n".join(out)
+
+
+def _offending_line(numbered: list[tuple[int, str]], classification: Classification,
+                    method: MethodDef) -> int | None:
+    """The traceback points at the start of a statement; the wrong name may be a few lines below."""
+    facts = classification.facts
+    if classification.category == "invalid_domain_field":
+        pattern = re.compile(rf"""["']{re.escape(facts['field'])}["']""")
+    elif classification.category == "missing_field":
+        pattern = re.compile(rf"\.{re.escape(facts['attribute'])}\b")
+    else:
+        return None
+    return next((n for n, text in numbered if n > method.line and pattern.search(text)), None)
 
 
 def _imports(index: AddonsIndex, module, rel_path: str) -> list[str]:

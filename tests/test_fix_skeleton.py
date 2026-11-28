@@ -43,6 +43,13 @@ def test_fix_marker_sits_on_the_error_line(demo_index):
     assert "from odoo import fields, models" in python
 
 
+def test_fix_marker_moves_to_the_wrong_domain_leaf(demo_index):
+    python = diagnose(load_bug("03-invalid-domain-field")[0], demo_index).fix.files["models/library_book.py"]
+    lines = python.splitlines()
+    marker = next(i for i, line in enumerate(lines) if "# FIX (" in line)
+    assert lines[marker + 1].strip() == '("book", "=", self.id),'
+
+
 def test_compute_skeleton_keeps_decorator(demo_index):
     python = diagnose(load_bug("04-compute-not-assigned")[0], demo_index).fix.files["models/library_book.py"]
     assert "    @api.depends('loan_ids.state')" in python or '    @api.depends("loan_ids.state")' in python
