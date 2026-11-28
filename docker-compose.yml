@@ -26,6 +26,7 @@ services:
       - ./demo/odoo.conf:/etc/odoo/odoo.conf:ro
       - ./demo/addons:/mnt/extra-addons:ro
       - ./demo/expected_fixes:/mnt/expected-fixes:ro
+      - ./demo/doctor_fixes:/mnt/doctor-fixes:ro
 
 volumes:
   db-data:

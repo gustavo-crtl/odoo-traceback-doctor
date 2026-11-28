@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_library_fine_group_library_user_create,library.fine group_library_user create,library_loans.model_library_fine,library_loans.group_library_user,1,0,1,0
